@@ -1,0 +1,222 @@
+:root {
+    --paper: #f5f2eb;
+    --paper-light: #fbf9f4;
+    --ink: #262923;
+    --muted: #77786f;
+    --green: #263d32;
+    --gold: #b68b53;
+    --line: #ded8cb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(220, 210, 190, .23), transparent 44rem),
+        var(--paper);
+    color: var(--ink);
+    font-family: "Noto Serif Georgian", "Sylfaen", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+article {
+    width: min(100% - 40px, 900px);
+    margin: 0 auto;
+    padding: 82px 0 100px;
+}
+
+h1 {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    color: var(--green);
+    font-size: clamp(34px, 5.2vw, 61px);
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.bookmark-nav {
+    position: sticky;
+    z-index: 5;
+    top: 12px;
+    margin: 0 auto 64px;
+    padding: 9px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    overflow-x: auto;
+    border: 1px solid rgba(222, 216, 203, .9);
+    border-radius: 6px;
+    background: rgba(251, 249, 244, .92);
+    box-shadow: 0 8px 26px rgba(38, 41, 35, .07);
+    backdrop-filter: blur(14px);
+    scrollbar-width: none;
+}
+
+.bookmark-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.bookmark-nav a {
+    min-height: 38px;
+    padding: 9px 13px;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    border-radius: 4px;
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .18s ease, background .18s ease;
+}
+
+.bookmark-nav a:hover,
+.bookmark-nav a.is-active {
+    background: #e9e3d7;
+    color: var(--green);
+}
+
+.paragrafi-1,
+.paragrafi-2,
+.paragrafi-3,
+.paragrafi-4,
+.paragrafi-5 {
+    margin: 0 0 32px;
+    padding: clamp(23px, 5vw, 48px);
+    border: 1px solid rgba(222, 216, 203, .78);
+    border-radius: 5px;
+    background: rgba(251, 249, 244, .76);
+    box-shadow: 0 12px 38px rgba(47, 42, 31, .035);
+    scroll-margin-top: 100px;
+}
+
+.paragrafi-1 {
+    border-top: 2px solid var(--gold);
+    color: var(--green);
+    font-size: 18px;
+    line-height: 2;
+}
+
+p {
+    margin: 0;
+    color: #56584f;
+    font-size: 15px;
+    line-height: 2.15;
+}
+
+.paragrafi-1 p {
+    color: var(--green);
+}
+
+h2 {
+    margin: 0 0 23px;
+    color: var(--green);
+    font-size: clamp(24px, 3.2vw, 34px);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.5;
+}
+
+img {
+    width: 100%;
+    max-height: 440px;
+    margin: 24px 0;
+    display: block;
+    border-radius: 3px;
+    background: #e8e2d7;
+    object-fit: cover;
+}
+
+.paragrafi-2 img:first-of-type {
+    max-height: 390px;
+    object-position: center 38%;
+}
+
+.paragrafi-4 img:nth-of-type(2),
+.paragrafi-4 img:nth-of-type(3) {
+    width: calc(50% - 12px);
+    max-height: 245px;
+    display: inline-block;
+    vertical-align: top;
+    object-fit: contain;
+}
+
+.paragrafi-4 img:nth-of-type(3) {
+    margin-left: 18px;
+}
+
+@media (max-width: 620px) {
+    article {
+        width: min(100% - 24px, 900px);
+        padding: 46px 0 64px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        font-size: clamp(31px, 9vw, 46px);
+        line-height: 1.55;
+    }
+
+    .bookmark-nav {
+        top: 8px;
+        margin-bottom: 38px;
+        justify-content: flex-start;
+        padding: 6px;
+    }
+
+    .bookmark-nav a {
+        min-height: 35px;
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .paragrafi-1,
+    .paragrafi-2,
+    .paragrafi-3,
+    .paragrafi-4,
+    .paragrafi-5 {
+        margin-bottom: 18px;
+        padding: 23px 20px;
+        scroll-margin-top: 75px;
+    }
+
+    .paragrafi-1 {
+        font-size: 16px;
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 2.05;
+    }
+
+    .paragrafi-4 img:nth-of-type(2),
+    .paragrafi-4 img:nth-of-type(3) {
+        width: 100%;
+        max-height: 240px;
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
